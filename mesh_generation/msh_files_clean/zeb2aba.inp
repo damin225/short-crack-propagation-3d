@@ -1,0 +1,6 @@
+****mesher
+***mesh
+**export abaqus base.inp
+**inp_file
+**open base.geof
+****return

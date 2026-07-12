@@ -1,0 +1,6 @@
+****mesher
+***mesh
+**export abaqus RVE1.inp
+**inp_file
+**open RVE1.geof
+****return

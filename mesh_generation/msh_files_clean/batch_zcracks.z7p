@@ -1,0 +1,46 @@
+// Example of Z-crack usage in batch mode.
+//
+// The parameters are loaded from zcrack.dat file, then the crack surface is created, 
+// inserted in the mesh and the SIF computation is launched.
+// After computaion the KI distribution is plotted with gnuplot.
+// Read the comments to learn which function is called when press buttons in GUI
+#include <Zcracks_base.z7p>
+
+int main()
+{ STRING cmd;
+  int err;
+
+  //Initialization 
+  init_var();
+  embedded=-1; //needed in function do_mesh_crack()
+  batch_mode=1;
+
+  //Reading Z-cracks conf file
+  //STD_CP("zcrack.dat.ref", "zcrack.dat");
+  read_config_file("zcrack.dat");
+  remove_mesh_files();
+
+  // Import operation
+  do_command("import_mesh");    // internal cmd called when click the button Import/Export/Hotspots/ -> Import
+
+  // Create crack surfaces
+  do_command("convert_surface"); // cmd called when click the button Cracks -> "Convert"
+
+  // Crack insertion and mesh refinement
+  do_command("nice_cut"); // cmd called when click the button Insertion -> "Insert"
+
+  //visu final volume mesh with medit
+  //do_command("view_vol_mesh");
+
+  //SIF computation
+
+  //fe_command = "Zmat -fg -mpi 3 "; //redefine the fe_command if needed
+  // do_command("update_SIF");     // cmd called when click the button SIF -> "Generate .inp"
+  
+  //cmd="Zrun -zp "+cracked_name+"_SIF.z7p";
+  //err = system(cmd); // -> Command called when click the button SIF -> Compute
+  //if(err) ERROR("\nUnable to run SIF computation. Check "+crack_name+"_SIF.inp\n");
+
+  //Visualization : plot KI along the front with gnuplot
+  //do_command("plot_SIF");   // cmd called when click the button SIF -> Plot SIF
+}

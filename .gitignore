@@ -1,0 +1,49 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Simulation logs and generated runtime files
+*.log
+log*.txt
+log_temp.txt
+temp.txt
+run.sh
+run_driver.sh.bak
+work_dir.txt
+disp.dat
+disp_smoothed.dat
+zcrack.dat
+geo2geof.inp
+REMESHED.geo
+
+# Abaqus/Zcracks generated files
+*.odb
+*.dat
+*.com
+*.sta
+*.msg
+*.prt
+*.sim
+*.lck
+*.rec
+*.023
+*.rpy
+*.rpy.*
+*.jnl
+*.ipm
+
+# Generated visualization and mesh outputs
+*.gif
+*.png
+crack*/
+mesh_generation/crack*/
+
+# Local editor and assistant metadata
+.DS_Store
+.codex/
+.agents/
+*~
